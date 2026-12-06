@@ -314,12 +314,7 @@ const CONFIG = {
     "Shake it whenever the day feels too loud. I hope this year is gentle, bright and full of good surprises.",
     "Thank you for being exactly who you are."
   ],
-  song: "music.mp3",        // audio file next to this page; empty plays a music-box melody
-  contact: {                // shown under CONTACT on the start screen; leave a field empty to hide it
-    instagram: "",          // e.g. "hejasevis" (without @)
-    whatsapp: "",           // e.g. "905xxxxxxxxx" (country code, no + or spaces)
-    email: ""               // e.g. "heja@example.com"
-  }
+  song: "music.mp3"         // audio file next to this page; empty plays a music-box melody
 };
 /* ========================================= */
 
@@ -477,13 +472,7 @@ $('howBtn').addEventListener('click', () => openPanel('HOW TO PLAY', `<ol>
   <li><b>2</b><span>Every stage you clear gives a heart. Collect all 16!</span></li>
   <li><b>3</b><span>A wrong answer costs a life, but don't worry, you can't really lose.</span></li>
   <li><b>4</b><span>Unlock the gift, hold it to open it... and see what's inside.</span></li></ol>`));
-$('contactBtn').addEventListener('click', () => {
-  const c = CONFIG.contact || {}, esc_ = t => String(t).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch])), links = [];
-  if (c.instagram) links.push(`<a href="https://instagram.com/${encodeURIComponent(c.instagram)}" target="_blank" rel="noopener">INSTAGRAM</a>`);
-  if (c.whatsapp) links.push(`<a href="https://wa.me/${encodeURIComponent(c.whatsapp)}" target="_blank" rel="noopener">WHATSAPP</a>`);
-  if (c.email) links.push(`<a href="mailto:${esc_(c.email)}">E-MAIL</a>`);
-  openPanel('CONTACT', `<p>Loved your gift? Tell ${esc_(CONFIG.from)} all about it!</p>` + (links.length ? `<div class="clinks">${links.join('')}</div>` : `<p>Just text ${esc_(CONFIG.from)}, anytime &#9829;</p>`));
-});
+$('contactBtn').addEventListener('click', () => openPanel('CONTACT', `<p>You know who to write &#9829;</p>`));
 $('sndBtn').addEventListener('click', () => { setSound(!soundOn); if (soundOn) { if (!sfx) try { sfx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} blip(660, .06, .04); blip(880, .06, .04, .07); } });
 function setSound(on) { soundOn = on; const b = $('sndBtn'); b.setAttribute('aria-pressed', on); b.innerHTML = on ? '&#9835; SOUND: ON' : '&#9835; SOUND: OFF';
   vol = on ? .8 : 0; $('volume').value = vol * 100; $('music').classList.toggle('off', !on); }
